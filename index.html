@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surprise For Saku — New Year 2027</title>
+  <style>
+    :root {
+      --bg1: #0b0813;
+      --bg2: #22112b;
+      --card: rgba(25, 16, 36, 0.9);
+      --gold: #f5c77e;
+      --rose: #ff5c8a;
+      --rose-soft: #ffadc4;
+      --text: #fbf7ff;
+      --muted: #c8bdd6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height: 100vh;
+      color: var(--text);
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1) 70%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px 64px;
+      overflow-x: hidden;
+    }
+    .wrap { width: 100%; max-width: 540px; position: relative; z-index: 2; }
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(245, 199, 126, 0.25);
+      border-radius: 26px;
+      padding: 32px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(245, 199, 126, 0.12);
+      border: 1px solid rgba(245, 199, 126, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 1.9rem; margin-bottom: 8px; }
+    h2 { font-size: 1.45rem; margin-bottom: 10px; color: var(--rose-soft); }
+    p { color: var(--muted); line-height: 1.7; }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 22px 0;
+    }
+    .unit {
+      background: rgba(11, 8, 19, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 14px 6px;
+    }
+    .num { font-size: 1.45rem; font-weight: 700; color: var(--gold); }
+    .lbl { font-size: 0.7rem; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+    .lock-btn {
+      margin: 18px auto 8px;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 2px solid rgba(245, 199, 126, 0.65);
+      background: radial-gradient(circle at 30% 30%, #3d2147, #170e22);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 0 32px rgba(255, 92, 138, 0.25);
+      transition: transform 0.2s ease;
+    }
+    .lock-btn:active { transform: scale(0.95); }
+    .shake { animation: shake 0.4s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+    .status-msg {
+      min-height: 24px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: var(--rose-soft);
+    }
+    .hidden { display: none; }
+    .letter {
+      margin-top: 18px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 20px;
+      padding: 20px;
+      color: var(--text);
+      line-height: 1.8;
+    }
+    .btn {
+      margin-top: 20px;
+      padding: 13px 24px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--rose), #d63b72);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .gallery { display: grid; gap: 20px; margin-top: 18px; }
+    .card {
+      background: #fff;
+      color: #1f1926;
+      border-radius: 18px;
+      padding: 14px 14px 20px;
+      text-align: left;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+    .card-title { margin-top: 12px; font-weight: 700; font-size: 1.05rem; }
+    .card-letter { margin-top: 6px; color: #564d61; font-size: 0.95rem; line-height: 1.65; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Stage 1: Locked Cover -->
+    <section class="panel" id="stageLock">
+      <div class="tag">New Year 2027</div>
+      <h1>Surprise For Saku</h1>
+      <p id="tzNote">Counting down to midnight (UTC+06:00)...</p>
+
+      <div class="countdown">
+        <div class="unit"><div class="num" id="d">00</div><div class="lbl">Days</div></div>
+        <div class="unit"><div class="num" id="h">00</div><div class="lbl">Hours</div></div>
+        <div class="unit"><div class="num" id="m">00</div><div class="lbl">Minutes</div></div>
+        <div class="unit"><div class="num" id="s">00</div><div class="lbl">Seconds</div></div>
+      </div>
+
+      <button class="lock-btn" id="lockBtn" type="button" aria-label="Unlock Surprise">
+        <svg id="lockIcon" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          <circle cx="12" cy="16" r="1.2"></circle>
+        </svg>
+      </button>
+
+      <div class="status-msg" id="statusMsg">Tap the lock &amp; key</div>
+    </section>
+
+    <!-- Stage 2: Greeting & Love Letter -->
+    <section class="panel hidden" id="stageLetter">
+      <div class="tag">Midnight Unlocked</div>
+      <h2>Happy New Year 2027, Saku</h2>
+      <p>Every second waited was worth it for this moment.</p>
+      <div class="letter">
+        My dearest Saku,<br /><br />
+        Happy New Year 2027. Thank you for being my calm, my warmth, and my favorite place in every timezone. May this year bring us closer, softer mornings, and endless reasons to smile together.
+      </div>
+      <button class="btn" id="toGalleryBtn" type="button">See More Surprises</button>
+    </section>
+
+    <!-- Stage 3: Photos & Love Letters -->
+    <section class="panel hidden" id="stageGallery">
+      <div class="tag">Our Memories</div>
+      <h2>Written For You</h2>
+      <div class="gallery">
+        <article class="card">
+          <img id="imgPhoto1" alt="Saku" />
+          <div class="card-title">Always My Favorite View</div>
+          <div class="card-letter">
+            Even across miles, one look at you makes the whole world feel lighter.
+          </div>
+        </article>
+        <article class="card">
+          <img id="imgCouple" alt="Us Together" />
+          <div class="card-title">Heading Into 2027 Together</div>
+          <div class="card-letter">
+            Here is to every promise we keep, every laugh we share, and every tomorrow waiting for us.
+          </div>
+        </article>
+      </div>
+      <button class="btn" id="backLetterBtn" type="button">Back to Love Letter</button>
+    </section>
+  </div>
+
+  <script>
+    const TARGET_MS = Date.parse("2027-01-01T00:00:00+06:00");
+
+    const stageLock = document.getElementById("stageLock");
+    const stageLetter = document.getElementById("stageLetter");
+    const stageGallery = document.getElementById("stageGallery");
+    const lockBtn = document.getElementById("lockBtn");
+    const statusMsg = document.getElementById("statusMsg");
+    const tzNote = document.getElementById("tzNote");
+
+    const elD = document.getElementById("d");
+    const elH = document.getElementById("h");
+    const elM = document.getElementById("m");
+    const elS = document.getElementById("s");
+
+    tzNote.textContent = "Locked until Jan 1, 2027 • 00:00 (UTC+06:00)";
+
+    function isUnlocked() {
+      return Date.now() >= TARGET_MS;
+    }
+
+    function attachPhotosOnlyWhenUnlocked() {
+      if (!isUnlocked()) return;
+      const p1 = document.getElementById("imgPhoto1");
+      const p2 = document.getElementById("imgCouple");
+      if (!p1.getAttribute("src")) p1.src = "photo1.jpg";
+      if (!p2.getAttribute("src")) p2.src = "couple.jpg";
+    }
+
+    function openLetterStage() {
+      if (!isUnlocked()) {
+        stageLetter.classList.add("hidden");
+        stageGallery.classList.add("hidden");
+        stageLock.classList.remove("hidden");
+        return;
+      }
+      attachPhotosOnlyWhenUnlocked();
+      stageLock.classList.add("hidden");
+      stageGallery.classList.add("hidden");
+      stageLetter.classList.remove("hidden");
+    }
+
+    function tick() {
+      const diff = TARGET_MS - Date.now();
+      if (diff <= 0) {
+        elD.textContent = elH.textContent = elM.textContent = elS.textContent = "00";
+        statusMsg.textContent = "Midnight has arrived — tap the lock to open!";
+        return;
+      }
+      const sec = Math.floor(diff / 1000);
+      elD.textContent = String(Math.floor(sec / 86400)).padStart(2, "0");
+      elH.textContent = String(Math.floor((sec % 86400) / 3600)).padStart(2, "0");
+      elM.textContent = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      elS.textContent = String(sec % 60).padStart(2, "0");
+    }
+
+    lockBtn.addEventListener("click", () => {
+      if (!isUnlocked()) {
+        lockBtn.classList.remove("shake");
+        void lockBtn.offsetWidth;
+        lockBtn.classList.add("shake");
+        statusMsg.textContent = "This surprise will not unlock before midnight on December 31.";
+        return;
+      }
+      openLetterStage();
+    });
+
+    document.getElementById("toGalleryBtn").addEventListener("click", () => {
+      if (!isUnlocked()) return openLetterStage();
+      attachPhotosOnlyWhenUnlocked();
+      stageLetter.classList.add("hidden");
+      stageGallery.classList.remove("hidden");
+    });
+
+    document.getElementById("backLetterBtn").addEventListener("click", () => {
+      if (!isUnlocked()) return openLetterStage();
+      stageGallery.classList.add("hidden");
+      stageLetter.classList.remove("hidden");
+    });
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
